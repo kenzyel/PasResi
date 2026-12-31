@@ -1,0 +1,26 @@
+# Local credentials and outputs
+.env
+.env.*
+!.env.example
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+**/signing/
+**/password.txt
+**/local.properties
+android-lite/out/
+*.apk
+*.apks
+*.idsig
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+# Shipping labels and generated documents never belong in source control
+*.pdf
+*.zip
+private-data/
+customer-data/
+pasresi-inputs/

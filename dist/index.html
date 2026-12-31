@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf2f3">
+<meta name="description" content="Gabungkan foto resi menjadi PDF A4 atau urutkan PDF asli tanpa mengubah isi resi.">
+<title>PasResi · Foto &amp; PDF resi</title>
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preload" href="./vendor/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="./native-init.js"></script>
+<link rel="stylesheet" href="./style.css?v=19">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <div class="wordmark"><img src="./logo.svg" width="37" height="37" alt="">Pas<span>Resi</span></div>
+  <div class="navlinks">
+    <button data-act="guide" class="plain" id="guide"><i data-i="CircleQuestionMark"></i>Panduan</button>
+    <span class="divider"></span>
+    <button data-act="install" class="outline" id="install"><i data-i="Download"></i><span>Pasang<span class="wide"> aplikasi</span></span></button>
+  </div>
+</div></header>
+<main class="wrap" id="main">
+<input type="file" accept="application/pdf,.pdf" id="file" multiple hidden>
+<section id="intro" class="home">
+  <div class="welcome"><div class="welcome-copy"><p class="home-kicker">RUANG KERJA RESI</p><h1>Siap packing?</h1><p>Siapkan label pengiriman, cetak sesuai pesanan, lalu tandai paket yang selesai.</p></div><div class="welcome-art" aria-hidden="true"><div class="art-label"><i data-i="ReceiptText"></i><span></span><span></span><div class="art-barcode"></div></div><div class="art-check"><i data-i="Check"></i></div></div></div>
+  <div class="home-heading"><h2>Mulai dari file yang kamu punya</h2></div>
+  <div class="workflows">
+    <button class="workflow workflow-pdf" data-act="choose"><span class="workflow-icon"><i data-i="Files"></i></span><span class="workflow-main"><strong>Urutkan PDF</strong><span>Kelompokkan resi TikTok Shop, Shopee, dan Tokopedia. Cetak, scan, dan pantau packing.</span></span><span class="workflow-cta">Pilih PDF <i data-i="Upload"></i></span></button>
+    <button class="workflow workflow-photo" data-act="photos"><span class="workflow-icon"><i data-i="Camera"></i></span><span class="workflow-main"><strong>Foto ke PDF</strong><span>Rapikan foto, susun di kertas A4, dan periksa barcode sebelum dicetak.</span></span><span class="workflow-cta">Pilih foto <i data-i="Upload"></i></span></button>
+  </div>
+  <div class="home-privacy"><i data-i="ShieldCheck"></i><span><b>File tetap di perangkatmu.</b> Tidak ada unggahan resi ke server. <span class="web-copy">Centang packing tersimpan ringan di browser.</span><span class="app-copy">Status packing tersimpan di aplikasi ini.</span></span></div>
+</section>
+<section id="photo-view" hidden></section>
+<section id="filebar" hidden></section>
+<section aria-label="Hasil pengelompokan" id="results"></section>
+<footer><span><i data-i="LockKeyhole"></i>File tidak dikirim ke server. <span class="build-version">v19</span></span><button class="text" data-act="guide">Format yang didukung</button></footer>
+</main>
+<div id="drop" hidden><div><i data-i="FilePlus"></i>Lepaskan PDF atau foto resi di sini</div></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Aktifkan JavaScript untuk membaca resi.</noscript>
+<script type="module" src="./app.mjs?v=19"></script>
+</body></html>

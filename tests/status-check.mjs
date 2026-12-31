@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {restorePrinted,rememberPrinted,rememberAttached,clearChecklist} from '../dist/selection.mjs';
+const store=new Map();
+globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+const records=()=>Array.from({length:50},(_,i)=>({page:i+1,awb:'PRIVATE-TEST-'+i,done:false,printed:false}));
+const bytes=new Uint8Array([1,2,3]),batch={records:records(),bytes};
+await restorePrinted(batch);
+rememberPrinted(batch,[batch.records[1],batch.records[4]],true);
+batch.records[4].done=true;batch.records[48].done=true;
+assert.ok(rememberAttached(batch));assert.equal(store.size,2);
+assert.ok(!JSON.stringify([...store]).includes('PRIVATE-TEST'));
+const reopened={records:records(),bytes};await restorePrinted(reopened);
+assert.deepEqual(reopened.records.filter(x=>x.printed).map(x=>x.page),[2,5]);
+assert.deepEqual(reopened.records.filter(x=>x.done).map(x=>x.page),[5,49]);
+const other={records:records(),bytes:new Uint8Array([1,2,4])};await restorePrinted(other);
+assert.ok(other.records.every(x=>!x.printed&&!x.done));
+clearChecklist(reopened);assert.equal(store.size,0);assert.ok(reopened.records.every(x=>!x.printed&&!x.done));
+console.log('OK · printed and attached resume independently, exact PDF fingerprint, no customer data or original file stored, reset supported.');

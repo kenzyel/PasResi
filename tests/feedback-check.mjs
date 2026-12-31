@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createFeedback,feedbackKind} from '../dist/scan-feedback.mjs';
+const found={status:'found',matches:[{done:false}]};
+assert.equal(feedbackKind(found,true),'match');assert.equal(feedbackKind(found,false),'reject');
+assert.equal(feedbackKind({status:'found',matches:[{done:true}]},true),'repeat');
+assert.equal(feedbackKind({status:'ambiguous',matches:[{},{}]},true),'reject');
+assert.equal(feedbackKind({status:'not_found',matches:[]},false),'reject');
+let vibrations=[],toneCount=0,store=new Map();
+const env={navigator:{vibrate:p=>vibrations.push(p)},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},AudioContext:class{state='running';currentTime=0;destination={};createOscillator(){return{frequency:{},connect(){},start(){toneCount++},stop(){},disconnect(){}}}createGain(){return{gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}}}}};
+const f=createFeedback(env);f.unlock();
+f.signal('match');assert.equal(toneCount,1);
+f.signal('reject');assert.equal(toneCount,3);
+f.signal('repeat');assert.equal(toneCount,6);
+assert.deepEqual(vibrations,[[55],[180,90,180],[70,65,70,65,70]]);
+f.set('sound',false);f.set('vibration',false);f.signal('match');assert.equal(toneCount,6);
+assert.deepEqual(createFeedback(env).get(),{sound:false,vibration:false});
+assert.doesNotThrow(()=>{const silent=createFeedback({});silent.unlock();silent.signal('match')});
+console.log('OK · 3 distinct audio/haptic patterns, ambiguous/not found/repeat classification, independent persisted toggles, safe unsupported device.');

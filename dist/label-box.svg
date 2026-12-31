@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 284" fill="none">
+<defs>
+  <linearGradient id="left" x2=".7" y2="1"><stop stop-color="#efb576"/><stop offset="1" stop-color="#d88940"/></linearGradient>
+  <linearGradient id="front" x2=".45" y2="1"><stop stop-color="#ffdb9a"/><stop offset="1" stop-color="#f5b76c"/></linearGradient>
+  <linearGradient id="inside" x2=".7" y2=".9"><stop stop-color="#c47737"/><stop offset="1" stop-color="#8c3c19"/></linearGradient>
+  <linearGradient id="lid" x2=".45" y2="1"><stop stop-color="#ffdfad"/><stop offset="1" stop-color="#ffc97c"/></linearGradient>
+  <linearGradient id="paper" x1=".15" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f6faff"/><stop offset="1" stop-color="#b9cbeb"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#588afe"/><stop offset="1" stop-color="#1543cd"/></linearGradient>
+  <linearGradient id="green" x1=".35" x2=".65" y2="1"><stop stop-color="#50deb9"/><stop offset="1" stop-color="#06ad82"/></linearGradient>
+  <filter id="small" x="-50%" y="-40%" width="210%" height="210%"><feDropShadow dy="4" dx="1" stdDeviation="3.5" flood-color="#2d4875" flood-opacity=".19"/></filter>
+  <filter id="blur" x="-50%" y="-90%" width="200%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <pattern id="bars" width="15" height="25" patternUnits="userSpaceOnUse"><path fill="#112846" d="M0 0h2v25H0zm4 0h1v25H4zm3 0h4v25H7zm6 0h1v25h-1z"/></pattern>
+  <g id="slip">
+    <rect width="105" height="126" rx="7" fill="url(#paper)" stroke="#d6e1f5"/>
+    <rect x="12" y="13" width="37" height="8" rx="3" fill="#4878f3"/>
+    <g fill="#bbc9de"><rect x="12" y="33" width="62" height="5" rx="2.5"/><rect x="12" y="43" width="46" height="5" rx="2.5"/></g>
+    <rect x="12" y="59" width="81" height="24" fill="url(#bars)"/>
+    <path d="M14 90h76" stroke="#97aad0" stroke-width="3" stroke-dasharray="3 2"/>
+    <g transform="translate(77 12)" fill="#5371a8"><path d="M0 0h7v7H0zm10 0h6v7h-6zM0 10h7v6H0zM10 10h2v3h-2zM13 14h3v2h-3zM14 9h2v3h-2z"/></g>
+  </g>
+</defs>
+<path d="M0 219c36 23 104 15 106-24 1-35-34-37-37-13-4 32 37 43 81 24M335 68c33 1 47-39 93-14 52 29 19 78-16 62-24-11-19-39 6-40 19-1 40 20 57 1" stroke="#8eaef4" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7"/>
+<ellipse cx="256" cy="245" rx="122" ry="14" fill="#7a97da" opacity=".34" filter="url(#blur)"/>
+<path d="m138 124 11-39 110-25 89 25 17 48-123 50Z" fill="#efad62"/>
+<path d="m138 124 108-30 119 39-119 47Z" fill="url(#inside)"/>
+<g filter="url(#small)">
+  <g transform="translate(114 61) rotate(-18) scale(.85)"><use href="#slip"/></g>
+  <g transform="translate(274 34) rotate(14) scale(.86)"><use href="#slip"/></g>
+  <g transform="translate(191 22) rotate(-4)"><use href="#slip"/></g>
+</g>
+<path d="m138 124 93 36 1 101-90-37q-4-1-4-5z" fill="url(#left)"/>
+<path d="m231 160 134-27v95q0 4-4 5l-129 28Z" fill="url(#front)"/>
+<path d="m138 126 90 40-24 37-66-30zm94 42 133-28v39l-102 21z" fill="#ac6124" opacity=".25"/>
+<path d="m138 124 93 36-31 33-92-38q-4-2 0-5z" fill="url(#lid)" stroke="#edaa65" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="m231 160 134-27 35 31q3 3-1 4l-131 29Z" fill="url(#lid)" stroke="#efb36b" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="m109 151 29-27 93 36 134-27 33 30" stroke="#fff1cd" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="m237 161 30 34 130-28" stroke="#ffdf9f" stroke-width="2"/>
+<path d="m154 200 24 10m-24-4 16 7" opacity=".55" stroke="#995024" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(252 209) skewY(-12)"><rect width="58" height="31" rx="3" fill="#fff7e9"/><rect x="6" y="5" width="46" height="16" fill="url(#bars)"/><path d="M7 25h40" stroke="#a2aab6" stroke-width="2" stroke-dasharray="3 2"/></g>
+<g filter="url(#small)"><circle cx="370" cy="207" r="36" fill="url(#green)" stroke="#fff" stroke-width="5"/><path d="m354 207 11 11 20-23" stroke="white" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g fill="url(#blue)"><circle cx="85" cy="80" r="5"/><circle cx="409" cy="147" r="4"/><circle cx="63" cy="242" r="3"/></g>
+</svg>

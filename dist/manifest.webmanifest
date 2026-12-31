@@ -1,0 +1,25 @@
+{
+  "name": "PasResi – Pengelompok Resi",
+  "short_name": "PasResi",
+  "description": "Gabungkan foto resi ke PDF atau urutkan PDF sesuai produk, varian, dan jumlah.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0b645c",
+  "background_color": "#edf2f3",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

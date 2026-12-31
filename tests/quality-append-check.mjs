@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {compareCodes} from '../dist/quality.mjs';
+import {mergeOriginalPdfs,sourceHashes,joinFingerprints,appendRecords} from '../dist/export.mjs';
+import {restorePrinted,rememberPrinted,rememberAttached} from '../dist/selection.mjs';
+const Z=createRequire(import.meta.url)('../dist/vendor/barcode/zxing.min.js');
+assert.equal(compareCodes(['ABC','ABC'],['ABC']).status,'ok');
+assert.equal(compareCodes(['ABC','XYZ'],['ABC']).missing,1);
+assert.equal(compareCodes(['ABC'],['XYZ']).status,'warn');
+assert.equal(compareCodes([],['ABC']).status,'unknown');
+const writer=new Z.QRCodeWriter(),matrix=writer.encode('PASRESI-QA-123',Z.BarcodeFormat.QR_CODE,300,300,new Map()),w=matrix.getWidth(),h=matrix.getHeight();
+const gray=new Uint8ClampedArray(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)gray[y*w+x]=matrix.get(x,y)?0:255;
+const result=new Z.MultiFormatReader().decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.RGBLuminanceSource(gray,w,h))));
+assert.equal(result.getText(),'PASRESI-QA-123');
+const {PDFDocument}= (await import('../dist/vendor/print.mjs')).default;
+const make=async(n)=>{const d=await PDFDocument.create({updateMetadata:false});for(let i=0;i<n;i++){const p=d.addPage([300+n,400+i]);p.drawRectangle({x:10,y:10,width:n,height:n});}const b=await d.save();return {name:'F'+n+'.pdf',arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};};
+const f1=await make(2),f2=await make(3),f3=await make(4);
+const old=await mergeOriginalPdfs([f1,f2]),incoming=await mergeOriginalPdfs([f3]),full=await mergeOriginalPdfs([f1,f2,f3]);
+assert.deepEqual(joinFingerprints(await sourceHashes(old),await sourceHashes(incoming)),full.fingerprintBytes);
+const overlap=await mergeOriginalPdfs([f2]),oldHashes=await sourceHashes(old),overlapHashes=await sourceHashes(overlap);assert.throws(()=>joinFingerprints(oldHashes,overlapHashes),/sudah berada/);
+
+const prev=[{page:1,pages:[1,2],printed:true,done:true,carrier:'J&T Express',items:[{qty:2}]},{page:3,printed:false,done:false}];
+const ns=[{page:1,pages:[1,2],printed:false,done:false},{page:3,printed:true,done:false}];
+const appended=appendRecords(prev,ns,5);
+assert.equal(appended[0],prev[0]);assert.equal(appended[0].done,true);assert.equal(appended[0].carrier,'J&T Express');assert.deepEqual(appended[2].pages,[6,7]);assert.equal(appended[3].page,8);assert.equal(appended[3].printed,true);
+assert.deepEqual(ns[0].pages,[1,2]);assert.equal(ns[1].page,3);
+console.log('OK · barcode decoded from QR pixels; equality/missing checks; append preserves old flags, corrections, multipage references and same ordered fingerprint; duplicate PDFs rejected.');
