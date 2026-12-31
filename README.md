@@ -8,7 +8,7 @@
 
 Local-first · PDF & foto · Android Lite · MIT
 
-[**Buka PasResi**](https://pasresi-ronin.workspace-m-1652.chatgpt.site) · [Fitur](#fitur-utama) · [Instalasi](#menjalankan-proyek) · [Lisensi](#lisensi)
+[**Buka PasResi**](https://pasresi-ronin.workspace-m-1652.chatgpt.site) · [**Unduh APK**](https://kenzyel.github.io/PasResi/download/PasResi.apk) · [Fitur](#fitur-utama) · [Instalasi](#menjalankan-proyek) · [Lisensi](#lisensi)
 
 </div>
 

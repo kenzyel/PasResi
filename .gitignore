@@ -24,3 +24,6 @@ Thumbs.db
 private-data/
 customer-data/
 pasresi-inputs/
+
+# Only the verified public download is distributed with GitHub Pages
+!docs/download/PasResi.apk
